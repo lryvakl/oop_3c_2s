@@ -1,0 +1,6 @@
+name: lab1-testing
+runtime: nodejs
+description: AWS ECS Fargate deployment for the Testing System (backend + frontend + RDS)
+config:
+  aws:region:
+    value: eu-central-1

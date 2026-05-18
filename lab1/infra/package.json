@@ -1,0 +1,14 @@
+{
+  "name": "lab1-testing-infra",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@pulumi/pulumi": "^3.130.0",
+    "@pulumi/aws": "^6.50.0",
+    "@pulumi/awsx": "^2.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}

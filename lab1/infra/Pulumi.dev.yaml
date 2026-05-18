@@ -1,0 +1,6 @@
+config:
+  aws:region: eu-central-1
+  lab1-testing:dbPassword:
+    secure: REPLACE_WITH_ENCRYPTED_VALUE   # set via: pulumi config set --secret dbPassword <pwd>
+  lab1-testing:jwtSecret:
+    secure: REPLACE_WITH_ENCRYPTED_VALUE
