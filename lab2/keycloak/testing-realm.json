@@ -1,0 +1,35 @@
+{
+  "realm": "testing",
+  "enabled": true,
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      { "name": "TEACHER" },
+      { "name": "STUDENT" }
+    ]
+  },
+  "users": [
+    {
+      "username": "teacher",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "pass" }],
+      "realmRoles": ["TEACHER"]
+    },
+    {
+      "username": "student",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "pass" }],
+      "realmRoles": ["STUDENT"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "testing-frontend",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-users
+      author: lab2
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: username, value: "teacher" }
+              - column: { name: password, value: "$2a$10$FZ5bMlzPE1S5LJk5eotrZ.wKyBpuZT0KJLCj2ZMOna6kz9VFSAFb6" }
+              - column: { name: role,     value: "TEACHER" }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: username, value: "student" }
+              - column: { name: password, value: "$2a$10$FZ5bMlzPE1S5LJk5eotrZ.wKyBpuZT0KJLCj2ZMOna6kz9VFSAFb6" }
+              - column: { name: role,     value: "STUDENT" }
+  - changeSet:
+      id: 002-seed-content
+      author: lab2
+      changes:
+        - insert:
+            tableName: subjects
+            columns:
+              - column: { name: name,       value: "Java" }
+              - column: { name: teacher_id, valueNumeric: 1 }
+        - insert:
+            tableName: tests
+            columns:
+              - column: { name: subject_id,  valueNumeric: 1 }
+              - column: { name: title,       value: "Java Basics" }
+              - column: { name: description, value: "Intro test" }
+        - insert:
+            tableName: questions
+            columns:
+              - column: { name: test_id, valueNumeric: 1 }
+              - column: { name: text,    value: "Which are JVM languages?" }
+              - column: { name: multi,   valueBoolean: true }
+        - insert:
+            tableName: questions
+            columns:
+              - column: { name: test_id, valueNumeric: 1 }
+              - column: { name: text,    value: "What is the default value of int?" }
+              - column: { name: multi,   valueBoolean: false }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 1 }
+              - column: { name: text,        value: "Java" }
+              - column: { name: correct,     valueBoolean: true }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 1 }
+              - column: { name: text,        value: "Kotlin" }
+              - column: { name: correct,     valueBoolean: true }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 1 }
+              - column: { name: text,        value: "Python" }
+              - column: { name: correct,     valueBoolean: false }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 1 }
+              - column: { name: text,        value: "Scala" }
+              - column: { name: correct,     valueBoolean: true }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 2 }
+              - column: { name: text,        value: "0" }
+              - column: { name: correct,     valueBoolean: true }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 2 }
+              - column: { name: text,        valueComputed: "'null'" }
+              - column: { name: correct,     valueBoolean: false }
+        - insert:
+            tableName: answer_options
+            columns:
+              - column: { name: question_id, valueNumeric: 2 }
+              - column: { name: text,        value: "undefined" }
+              - column: { name: correct,     valueBoolean: false }

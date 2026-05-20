@@ -1,0 +1,92 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-init-schema
+      author: lab2
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column: { name: id,         type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: username,   type: VARCHAR(64),  constraints: { nullable: false, unique: true } }
+              - column: { name: password,   type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: role,       type: VARCHAR(16),  constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP,    defaultValueComputed: "now()", constraints: { nullable: false } }
+        - createTable:
+            tableName: subjects
+            columns:
+              - column: { name: id,         type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: name,       type: VARCHAR(128), constraints: { nullable: false, unique: true } }
+              - column: { name: teacher_id, type: BIGINT }
+        - addForeignKeyConstraint:
+            baseTableName: subjects
+            baseColumnNames: teacher_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_subjects_teacher
+            onDelete: SET NULL
+        - createTable:
+            tableName: tests
+            columns:
+              - column: { name: id,          type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: subject_id,  type: BIGINT, constraints: { nullable: false } }
+              - column: { name: title,       type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: description, type: TEXT }
+              - column: { name: created_at,  type: TIMESTAMP, defaultValueComputed: "now()", constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: tests
+            baseColumnNames: subject_id
+            referencedTableName: subjects
+            referencedColumnNames: id
+            constraintName: fk_tests_subject
+            onDelete: CASCADE
+        - createTable:
+            tableName: questions
+            columns:
+              - column: { name: id,      type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: test_id, type: BIGINT, constraints: { nullable: false } }
+              - column: { name: text,    type: TEXT,   constraints: { nullable: false } }
+              - column: { name: multi,   type: BOOLEAN, defaultValueBoolean: false, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: questions
+            baseColumnNames: test_id
+            referencedTableName: tests
+            referencedColumnNames: id
+            constraintName: fk_questions_test
+            onDelete: CASCADE
+        - createTable:
+            tableName: answer_options
+            columns:
+              - column: { name: id,          type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: question_id, type: BIGINT, constraints: { nullable: false } }
+              - column: { name: text,        type: TEXT,   constraints: { nullable: false } }
+              - column: { name: correct,     type: BOOLEAN, defaultValueBoolean: false, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: answer_options
+            baseColumnNames: question_id
+            referencedTableName: questions
+            referencedColumnNames: id
+            constraintName: fk_options_question
+            onDelete: CASCADE
+        - createTable:
+            tableName: attempts
+            columns:
+              - column: { name: id,          type: BIGSERIAL, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: student_id,  type: BIGINT, constraints: { nullable: false } }
+              - column: { name: test_id,     type: BIGINT, constraints: { nullable: false } }
+              - column: { name: score,       type: INT,    constraints: { nullable: false } }
+              - column: { name: max_score,   type: INT,    constraints: { nullable: false } }
+              - column: { name: finished_at, type: TIMESTAMP, defaultValueComputed: "now()", constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: attempts
+            baseColumnNames: student_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_attempts_student
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: attempts
+            baseColumnNames: test_id
+            referencedTableName: tests
+            referencedColumnNames: id
+            constraintName: fk_attempts_test
+            onDelete: CASCADE
